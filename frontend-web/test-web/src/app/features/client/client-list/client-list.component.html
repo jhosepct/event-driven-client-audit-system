@@ -1,0 +1,71 @@
+<div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+        <h2 class="text-xl font-bold text-slate-800">Client Audit History</h2>
+        <button (click)="loadClients()" [disabled]="isLoading"
+            class="flex items-center gap-2 px-4 py-2 bg-indigo-50 text-indigo-700 rounded-lg hover:bg-indigo-100 transition font-medium disabled:opacity-50">
+            <svg *ngIf="!isLoading" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            {{ isLoading ? 'Loading...' : 'Refresh Data' }}
+        </button>
+    </div>
+
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead class="bg-slate-50">
+                <tr>
+                    <th (click)="toggleSort('fullName')" class="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider cursor-pointer hover:text-indigo-600 transition">
+                        Full Name <span *ngIf="sortKey === 'fullName'">{{ sortDirection === 'asc' ? '↑' : '↓' }}</span>
+                    </th>
+                    <th (click)="toggleSort('email')" class="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider cursor-pointer hover:text-indigo-600 transition">
+                        Email <span *ngIf="sortKey === 'email'">{{ sortDirection === 'asc' ? '↑' : '↓' }}</span>
+                    </th>
+                    <th class="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Phone</th>
+                    <th (click)="toggleSort('auditState')" class="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider cursor-pointer hover:text-indigo-600 transition">
+                        Status <span *ngIf="sortKey === 'auditState'">{{ sortDirection === 'asc' ? '↑' : '↓' }}</span>
+                    </th>
+                    <th (click)="toggleSort('auditInsertDate')" class="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider cursor-pointer hover:text-indigo-600 transition">
+                        Date <span *ngIf="sortKey === 'auditInsertDate'">{{ sortDirection === 'asc' ? '↑' : '↓' }}</span>
+                    </th>
+                </tr>
+            </thead>
+
+            <tbody class="divide-y divide-slate-100">
+                @if (isLoading) {
+                    @for (i of skeletonRows; track $index) {
+                    <tr class="animate-pulse">
+                        <td colspan="5" class="px-6 py-4">
+                            <div class="h-4 bg-slate-200 rounded w-full"></div>
+                        </td>
+                    </tr>
+                    }
+                } @else {
+                    @for (client of clients; track client.id) {
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="px-6 py-4 text-sm text-slate-700 font-medium">
+                            {{ client.firstName }} {{ client.lastName }}
+                        </td>
+                        <td class="px-6 py-4 text-sm text-slate-600">{{ client.email }}</td>
+                        <td class="px-6 py-4 text-sm text-slate-600">{{ client.phoneNumber }}</td>
+                        <td class="px-6 py-4 text-sm">
+                            <span [ngClass]="{
+                                'bg-green-100 text-green-700 border-green-200': client.auditState === 'SUCCESS',
+                                'bg-red-100 text-red-700 border-red-200': client.auditState === 'ERROR',
+                                'bg-amber-100 text-amber-700 border-amber-200 animate-pulse': client.auditState === 'PROCESSING'
+                            }" class="px-3 py-1 rounded-full text-xs font-bold uppercase border flex w-fit items-center gap-1">
+                                <span *ngIf="client.auditState === 'PROCESSING'" class="w-2 h-2 bg-amber-500 rounded-full animate-ping"></span>
+                                {{ client.auditState }}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-sm text-slate-500">{{ client.auditInsertDate | date:'medium' }}</td>
+                    </tr>
+                    } @empty {
+                    <tr>
+                        <td colspan="5" class="px-6 py-10 text-center text-slate-500 italic">No audit records found.</td>
+                    </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,47 @@
+# Root gitignore for Angular project in subfolder: test-web/
+
+# Compiled output
+test-web/dist/
+test-web/tmp/
+test-web/out-tsc/
+test-web/bazel-out/
+
+# Node
+test-web/node_modules/
+test-web/npm-debug.log
+test-web/yarn-error.log
+
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# Miscellaneous
+test-web/.angular/cache/
+test-web/.sass-cache/
+test-web/connect.lock
+test-web/coverage/
+test-web/libpeerconnection.log
+test-web/testem.log
+test-web/typings/
+test-web/__screenshots__/
+
+# Environment files
+test-web/.env
+test-web/.env.*
+
+# System files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,29 @@
+info:
+  name: register client
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:3001/api/clients
+  headers:
+    - name: x-simulation-delay
+      value: "5"
+  body:
+    type: json
+    data: |-
+      {
+        "firstName": "firstName",
+        "lastName": "lastName",
+        "email": "email@example.com",
+        "phoneNumber": "9A1234567", 
+        "documentNumber": "12345678",
+        "auditInsertUser": "tester_admin"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
